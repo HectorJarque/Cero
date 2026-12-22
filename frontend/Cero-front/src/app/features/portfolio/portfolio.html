@@ -1,0 +1,80 @@
+@let ui = t();
+<header class="wrap top">
+  <strong>Nora Vidal</strong>
+  <nav>
+    <a href="/portfolio#trabajo">{{ ui.nav.work }}</a>
+    <a href="/portfolio#sobre">{{ ui.nav.about }}</a>
+    <a href="/portfolio#presupuesto">{{ ui.nav.contact }}</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>{{ ui.title }}</h1>
+    <p>{{ ui.role }}</p>
+  </section>
+
+  <section class="wrap" id="trabajo">
+    <div class="filters" role="group">
+      @for (s of sectors; track s) {
+        <button type="button" [attr.aria-pressed]="sector() === s" (click)="filter(s)">{{ ui.sectors[s] }}</button>
+      }
+    </div>
+    <ul class="gallery">
+      @for (photo of photos(); track photo.src) {
+        @let text = photo[lang.lang()];
+        <li class="enter">
+          <button type="button" (click)="index.set($index)" [attr.aria-label]="ui.view + ': ' + text[0]">
+            <img [src]="photo.src" [alt]="text[0]" loading="lazy">
+            <span>{{ text[0] }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section appReveal class="wrap about" id="sobre">
+    <h2>{{ ui.aboutTitle }}</h2>
+    <p>{{ ui.about }}</p>
+    <ul>
+      @for (pack of ui.packs; track $index) {
+        <li><h3>{{ pack[0] }}</h3><p>{{ pack[1] }}</p><b>{{ pack[2] }}</b></li>
+      }
+    </ul>
+  </section>
+
+  <section appReveal class="wrap contact" id="presupuesto">
+    <h2>{{ ui.contactTitle }}</h2>
+    @if (sent()) {
+      <p role="status">{{ ui.ok }}</p>
+      <button type="button" class="btn btn-ghost" (click)="sent.set(false)">{{ ui.again }}</button>
+    } @else {
+      <form (submit)="send($event)">
+        <label class="field">{{ ui.name }} <input name="name" required pattern=".*\S.*" autocomplete="off"></label>
+        <label class="field">{{ ui.email }} <input name="email" type="email" required autocomplete="off" placeholder="nombre@example.com"></label>
+        <label class="field full">{{ ui.pack }}
+          <select name="pack">@for (pack of ui.packs; track $index) { <option>{{ pack[0] }}</option> }</select>
+        </label>
+        <label class="field full">{{ ui.message }} <textarea name="message" rows="4" required></textarea></label>
+        <button type="submit" class="btn full" [disabled]="sending.busy()">@if (sending.busy()) { <span class="spinner"></span> } {{ ui.send }}</button>
+      </form>
+    }
+  </section>
+</main>
+<footer class="wrap demo-foot">© {{ year }} Nora Vidal · {{ ui.fictional }}</footer>
+
+<dialog class="lightbox" [appOpen]="!!current()" (closed)="index.set(null)" [attr.aria-label]="current()?.[lang.lang()]?.[0]">
+  @if (current(); as photo) {
+    @let text = photo[lang.lang()];
+    <figure>
+      <img [src]="photo.src" [alt]="text[0]">
+      <figcaption><b>{{ text[0] }}</b> {{ text[1] }}</figcaption>
+    </figure>
+    <div class="controls">
+      <button type="button" (click)="move(-1)" [attr.aria-label]="ui.prev"><app-icon name="back" /></button>
+      <span aria-live="polite">{{ index()! + 1 }} / {{ photos().length }}</span>
+      <button type="button" (click)="move(1)" [attr.aria-label]="ui.next"><app-icon name="arrow" /></button>
+      <button type="button" (click)="index.set(null)" [attr.aria-label]="ui.close"><app-icon name="close" /></button>
+    </div>
+  }
+</dialog>

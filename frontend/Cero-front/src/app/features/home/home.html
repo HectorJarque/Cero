@@ -1,0 +1,93 @@
+@let ui = t();
+<a class="sr-only skip" href="/#demos">{{ ui.skip }}</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" routerLink="/">
+      <img src="/img/logo.png" alt="" width="40" height="33"> Kallik <span class="badge">{{ ui.badge }}</span>
+    </a>
+    <div class="actions">
+      <app-lang-switch />
+      <button type="button" class="icon-btn" (click)="theme.dark.set(!theme.dark())" [attr.aria-label]="ui.theme" [attr.aria-pressed]="theme.dark()">
+        <app-icon [name]="theme.dark() ? 'sun' : 'moon'" />
+      </button>
+      <a class="btn contact" [href]="links.contact">{{ ui.contact }}</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <h1>{{ ui.title }}</h1>
+    <p class="sub">{{ ui.sub }}</p>
+    <p>{{ ui.lead }}</p>
+    <a class="btn" href="/#demos">{{ ui.see }} <app-icon name="arrow" /></a>
+  </section>
+
+  <section class="wrap" id="demos">
+    <div class="filters" role="group" [attr.aria-label]="ui.filterLabel">
+      <p>{{ ui.filterLabel }}</p>
+      @for (g of goals; track g) {
+        <button type="button" [attr.aria-pressed]="goal() === g" (click)="goal.set(g)">{{ ui.goals[g] }}</button>
+      }
+    </div>
+
+    <ul class="grid">
+      @for (demo of demos(); track demo.id) {
+        @let info = demo[lang.lang()];
+        <li appReveal>
+          <a [routerLink]="['/', demo.id]" class="card">
+            <div class="cover" [class]="'cover cover-' + demo.id">
+              @if (covers[demo.id]; as src) { <img [src]="src" alt="" loading="lazy"> }
+              <span class="stamp">{{ ui.demo }}</span>
+              <span class="brand">{{ demo.brand }}</span>
+              @if (demo.id === 'dashboard') {
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              }
+              @if (demo.id === 'saas') { <span class="clock" aria-hidden="true">02:14:08</span> }
+            </div>
+            <div class="body">
+              <h2>{{ info.kind }}</h2>
+              <p class="who">{{ info.forWho }}</p>
+              <p>{{ info.summary }}</p>
+              <span class="go">
+                {{ ui.open }} <app-icon name="arrow" />
+                @if (guide.count(demo.id); as n) { <em>{{ n }}/3 {{ ui.tried }}</em> }
+              </span>
+            </div>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="wrap how" appReveal>
+    <h2>{{ ui.howTitle }}</h2>
+    <ol>
+      @for (step of ui.how; track $index) {
+        <li><h3>{{ step.title }}</h3><p>{{ step.text }}</p></li>
+      }
+    </ol>
+  </section>
+
+  <section class="wrap real" appReveal>
+    <div>
+      <p class="tag">{{ ui.realTag }}</p>
+      <h2>{{ ui.realTitle }}</h2>
+      <p>{{ ui.realText }}</p>
+    </div>
+    <a class="btn" [href]="links.real" target="_blank" rel="noopener">{{ ui.realCta }} <app-icon name="arrow" /></a>
+  </section>
+
+  <section class="wrap end" appReveal>
+    <h2>{{ ui.endTitle }}</h2>
+    <p>{{ ui.endText }}</p>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© {{ year }} Kallik</span>
+  <div>
+    <a class="btn btn-ghost" [href]="links.github" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" [href]="links.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>

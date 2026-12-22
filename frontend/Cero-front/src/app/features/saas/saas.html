@@ -1,0 +1,116 @@
+@let ui = t();
+<header class="top">
+  <div class="wrap">
+    <strong>foco<i></i></strong>
+    <nav>
+      <a href="/saas#probar">{{ ui.nav.try }}</a>
+      <a href="/saas#precios">{{ ui.nav.price }}</a>
+      <a href="/saas#dudas">{{ ui.nav.faq }}</a>
+    </nav>
+    <button type="button" class="btn btn-ghost" (click)="openSignup()">{{ ui.signup }}</button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <h1>{{ ui.title }}</h1>
+    <p>{{ ui.lead }}</p>
+  </section>
+
+  <section class="wrap" id="probar">
+    <form class="tracker" [class.on]="running()" (submit)="$event.preventDefault(); toggleTimer()">
+      <label class="field grow"><span class="sr-only">{{ ui.taskLabel }}</span>
+        <input [placeholder]="ui.placeholder" [value]="task()" (input)="task.set($any($event.target).value)" autocomplete="off" maxlength="80">
+      </label>
+      <label class="field"><span class="sr-only">{{ ui.projectLabel }}</span>
+        <select (change)="project.set(+$any($event.target).value)" [disabled]="running()">
+          @for (p of ui.projects; track $index) { <option [value]="$index" [selected]="project() === $index">{{ p }}</option> }
+        </select>
+      </label>
+      <span class="time" role="timer">{{ clock(elapsed()) }}</span>
+      <button type="submit" class="btn rec">
+        <app-icon [name]="running() ? 'stop' : 'play'" /> {{ running() ? ui.stop : ui.start }}
+      </button>
+    </form>
+
+    <div class="panes">
+      <table>
+        <caption>{{ ui.today }}</caption>
+        <thead><tr><th>{{ ui.taskLabel }}</th><th>{{ ui.projectLabel }}</th><th class="num">{{ ui.duration }}</th></tr></thead>
+        <tbody>
+          @for (row of rows(); track row.id) {
+            <tr class="enter"><td>{{ row.task }}</td><td><span [class]="'dot p' + row.project"></span>{{ ui.projects[row.project] }}</td><td class="num">{{ clock(row.seconds) }}</td></tr>
+          }
+        </tbody>
+        <tfoot><tr><th colspan="2">{{ ui.total }}</th><td class="num">{{ clock(total()) }}</td></tr></tfoot>
+      </table>
+
+      <div>
+        <table>
+          <caption>{{ ui.report }}</caption>
+          <thead><tr><th>{{ ui.projectLabel }}</th><th class="num">{{ ui.hours }}</th><th class="num">{{ ui.amount }}</th></tr></thead>
+          <tbody>
+            @for (p of byProject(); track $index) {
+              <tr><td><span [class]="'dot p' + $index"></span>{{ p.name }}</td><td class="num">{{ clock(p.seconds) }}</td><td class="num">{{ price(p.amount) }}</td></tr>
+            }
+          </tbody>
+          <tfoot><tr><th colspan="2">{{ ui.total }}</th><td class="num">{{ price(billable()) }}</td></tr></tfoot>
+        </table>
+        <label class="rate">{{ ui.rate }}
+          <input type="number" min="0" max="500" inputmode="decimal" [value]="rate()" (input)="setRate($any($event.target).value)">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap features" appReveal>
+    <h2>{{ ui.featuresTitle }}</h2>
+    <dl>@for (f of ui.features; track $index) { <div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div> }</dl>
+  </section>
+
+  <section class="wrap pricing" id="precios" appReveal>
+    <h2>{{ ui.priceTitle }}</h2>
+    <div class="calc">
+      <div>
+        <div class="billing" role="group">
+          <button type="button" [attr.aria-pressed]="!yearly()" (click)="yearly.set(false)">{{ ui.monthly }}</button>
+          <button type="button" [attr.aria-pressed]="yearly()" (click)="yearly.set(true)">{{ ui.yearly }}</button>
+        </div>
+        <label class="slider">
+          <span>{{ ui.team }}: <b>{{ team() }}</b></span>
+          <input type="range" min="1" max="50" [value]="team()" (input)="setTeam($any($event.target).value)">
+        </label>
+        <p class="note">{{ ui.free }}</p>
+      </div>
+      <div class="result">
+        <p class="amount" aria-live="polite">{{ price(monthly()) }}</p>
+        <p>{{ ui.perMonth }} · {{ price(perUser()) }} {{ ui.per }}</p>
+        @if (yearly()) { <p class="save">{{ ui.save }} {{ price(saving()) }} {{ ui.perYear }}</p> }
+        <button type="button" class="btn" (click)="openSignup()">{{ ui.signup }}</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="dudas" appReveal>
+    @for (item of ui.faq; track $index) { <details><summary>{{ item[0] }}</summary><p>{{ item[1] }}</p></details> }
+  </section>
+</main>
+<footer class="wrap demo-foot">© {{ year }} Foco · {{ ui.fictional }}</footer>
+
+<dialog class="modal" aria-labelledby="signup-title" [appOpen]="signupOpen()" (closed)="signupOpen.set(false)">
+  <div class="dialog-body">
+    <button type="button" class="close" (click)="signupOpen.set(false)" [attr.aria-label]="ui.close"><app-icon name="close" /></button>
+    @if (account()) {
+      <h2 id="signup-title">{{ ui.ready }}</h2>
+      <p><b>{{ account() }}</b> {{ ui.readyText }}</p>
+      <button type="button" class="btn" (click)="signupOpen.set(false)">{{ ui.close }}</button>
+    } @else {
+      <h2 id="signup-title">{{ ui.formTitle }}</h2>
+      <form class="signup" (submit)="create($event)">
+        <label class="field">{{ ui.name }} <input name="team" required pattern=".*\S.*" autocomplete="off"></label>
+        <label class="field">{{ ui.email }} <input name="email" type="email" required autocomplete="off" placeholder="nombre@example.com"></label>
+        <button type="submit" class="btn" [disabled]="sending.busy()">@if (sending.busy()) { <span class="spinner"></span> } {{ ui.send }}</button>
+      </form>
+    }
+  </div>
+</dialog>

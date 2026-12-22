@@ -1,0 +1,45 @@
+:host { --accent: #b4461f; --radius: 99px; --line: #3a221833; --surface: #fbf3ea; display: block; background: #fbf3ea; color: #3a2218; font-family: 'DM Sans', sans-serif; }
+h1, h2, h3, strong, blockquote { font-family: 'DM Serif Display', serif; font-weight: 400; }
+.banner { margin: 0; padding: .5rem 1rem; background: #b4461f; color: #fff; text-align: center; font-size: .85rem; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: 1.25rem; }
+.top strong { font-size: 1.6rem; } .top i { color: var(--accent); }
+.cart-btn, .float { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem; border: 1.5px solid currentColor; border-radius: 99px; background: none; }
+.cart-btn b { display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; border-radius: 99px; background: var(--accent); color: #fff; font-size: .8rem; }
+.float { position: fixed; right: 1rem; bottom: 4.75rem; z-index: 40; background: #3a2218; border-color: #3a2218; color: #fbf3ea; box-shadow: 0 8px 20px #0004; }
+.hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; align-items: center; padding-bottom: 4rem; }
+.hero h1 { font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1; }
+.hero p { font-size: 1.15rem; max-width: 28rem; }
+.hero img { width: 100%; height: clamp(16rem, 38vw, 28rem); object-fit: cover; border-radius: 40% 40% 1rem 1rem / 25% 25% 1rem 1rem; }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+.tools { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chips button { min-height: 2.6rem; padding: 0 1.1rem; border-radius: 99px; border: 1.5px solid var(--line); background: none; }
+.chips button[aria-pressed='true'] { background: #3a2218; border-color: #3a2218; color: #fbf3ea; }
+.tools .field { flex: 0 1 18rem; }
+.grid { list-style: none; padding: 0; margin: 2rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem 1.5rem; }
+.grid li { display: flex; flex-direction: column; }
+.grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; margin-bottom: .9rem; }
+.line { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.line h3 { font-size: 1.35rem; margin: 0; } .line span { font-weight: 600; }
+.grid p { font-size: .95rem; opacity: .85; margin: .35rem 0 1rem; }
+.grid .btn { margin-top: auto; }
+.link { background: none; border: 0; padding: .5rem 0; text-decoration: underline; }
+.perks { background: #3a2218; color: #fbf3ea; padding-block: 3rem; margin-top: 4rem; }
+.perks .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem; }
+.perks p { margin: 0; opacity: .8; }
+blockquote { font-size: clamp(1.4rem, 3vw, 2rem); text-align: center; padding-block: 3rem; margin-block: 0; max-width: 40rem; }
+cite { display: block; font: normal .9rem 'DM Sans', sans-serif; margin-top: .75rem; opacity: .7; }
+dialog { font-family: 'DM Sans', sans-serif; color: #3a2218; }
+.dialog-body h2 { margin: 0; font-size: 2rem; }
+.lines { list-style: none; padding: 0; margin: 0; display: grid; gap: .9rem; }
+.lines li { display: grid; grid-template-columns: 4rem 1fr auto; gap: .75rem; align-items: center; font-size: .9rem; }
+.lines img { width: 4rem; height: 4rem; object-fit: cover; border-radius: .5rem; }
+.qty { display: flex; align-items: center; gap: .5rem; }
+.qty button { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1.5px solid var(--line); background: none; }
+.qty button:disabled { opacity: .35; }
+.ship { margin: 0 0 .4rem; font-size: .9rem; }
+progress { width: 100%; height: .5rem; accent-color: var(--accent); }
+dl { display: grid; grid-template-columns: 1fr auto; gap: .35rem; margin: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+dd { margin: 0; text-align: right; }
+.total { font-weight: 600; font-size: 1.2rem; }
+form { display: grid; gap: .8rem; }

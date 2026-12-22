@@ -1,0 +1,126 @@
+@let ui = t();
+@let s = summary();
+<p class="banner">{{ ui.banner }}</p>
+<header class="wrap top">
+  <strong>Naranja <i>Studio</i></strong>
+  <button type="button" class="cart-btn" (click)="openCart()">
+    <app-icon name="bag" /> {{ ui.cart }} <b>{{ s.units }}</b>
+  </button>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div>
+      <h1>{{ ui.title }}</h1>
+      <p>{{ ui.lead }}</p>
+      <a class="btn" href="/ecommerce#coleccion">{{ ui.shop }}</a>
+    </div>
+    <img src="/img/ecommerce/portavelas.jpg" alt="" width="700" height="440">
+  </section>
+
+  <section class="wrap" id="coleccion">
+    <h2>{{ ui.collection }}</h2>
+    <div class="tools">
+      <div class="chips" role="group">
+        @for (c of categories; track c) {
+          <button type="button" [attr.aria-pressed]="category() === c" (click)="filter(c)">{{ ui.cats[c] }}</button>
+        }
+      </div>
+      <label class="field"><span class="sr-only">{{ ui.search }}</span>
+        <input type="search" [placeholder]="ui.search" [value]="query()" (input)="query.set($any($event.target).value)">
+      </label>
+    </div>
+
+    <ul class="grid">
+      @for (p of products(); track p.id) {
+        @let text = p[lang.lang()];
+        <li class="enter">
+          <img [src]="p.img" [alt]="text[0]" loading="lazy" width="600" height="600">
+          <div class="line"><h3>{{ text[0] }}</h3><span>{{ price(p.price) }}</span></div>
+          <p>{{ text[1] }}</p>
+          <button type="button" class="btn btn-ghost" (click)="add(p)" [disabled]="cart()[p.id] === max">
+            <app-icon name="plus" /> {{ ui.add }}
+          </button>
+        </li>
+      }
+    </ul>
+    @if (!products().length) {
+      <p>{{ ui.none }} <button type="button" class="link" (click)="clear()">{{ ui.clear }}</button></p>
+    }
+    <p class="sr-only" role="status">{{ added() }}</p>
+  </section>
+
+  <section appReveal class="perks">
+    <div class="wrap">
+      @for (perk of ui.perks; track $index) {
+        <div><h3>{{ perk[0] }}</h3><p>{{ perk[1] }}</p></div>
+      }
+    </div>
+  </section>
+
+  <blockquote appReveal class="wrap">{{ ui.quote }} <cite>{{ ui.quoteBy }}</cite></blockquote>
+</main>
+<footer class="wrap demo-foot">© {{ year }} Naranja Studio · {{ ui.fictional }}</footer>
+
+@if (s.units && !cartOpen()) {
+  <button type="button" class="float" (click)="openCart()"><app-icon name="bag" /> {{ s.units }} · {{ price(s.subtotal) }}</button>
+}
+
+<dialog class="drawer" aria-labelledby="cart-title" [appOpen]="cartOpen()" (closed)="cartOpen.set(false)">
+  <div class="dialog-body">
+    <button type="button" class="close" (click)="cartOpen.set(false)" [attr.aria-label]="ui.close"><app-icon name="close" /></button>
+
+    @if (step() === 'done') {
+      <h2 id="cart-title">{{ ui.thanks }}</h2>
+      <p>{{ ui.thanksText }}</p>
+      <button type="button" class="btn" (click)="cartOpen.set(false)">{{ ui.keep }}</button>
+    } @else {
+      <h2 id="cart-title">{{ ui.yourCart }}</h2>
+      @if (!s.units) {
+        <p>{{ ui.empty }}</p>
+      } @else {
+        <div>
+          <p class="ship">{{ missing() ? ui.missing + ' ' + price(missing()) + ' ' + ui.forFree : ui.free }}</p>
+          <progress max="100" [value]="progress()"></progress>
+        </div>
+
+        @if (step() === 'cart') {
+          <ul class="lines">
+            @for (line of lines(); track line.id) {
+              @let name = line[lang.lang()][0];
+              <li>
+                <img [src]="line.img" alt="" width="64" height="64">
+                <div><b>{{ name }}</b><br>{{ price(line.price) }}</div>
+                <div class="qty">
+                  <button type="button" (click)="units(line.id, line.units - 1)" [attr.aria-label]="ui.less + ' ' + name"><app-icon name="minus" /></button>
+                  <span>{{ line.units }}</span>
+                  <button type="button" (click)="units(line.id, line.units + 1)" [disabled]="line.units === max" [attr.aria-label]="ui.more + ' ' + name"><app-icon name="plus" /></button>
+                </div>
+              </li>
+            }
+          </ul>
+        }
+
+        <dl>
+          <dt>{{ ui.subtotal }}</dt><dd>{{ price(s.subtotal) }}</dd>
+          <dt>{{ ui.shipping }}</dt><dd>{{ s.shipping ? price(s.shipping) : ui.gratis }}</dd>
+          <dt class="total">{{ ui.total }}</dt><dd class="total">{{ price(s.total) }}</dd>
+        </dl>
+
+        @if (step() === 'cart') {
+          <button type="button" class="btn" (click)="step.set('checkout')">{{ ui.checkout }}</button>
+        } @else {
+          <form (submit)="pay($event)">
+            <label class="field">{{ ui.name }} <input name="name" required pattern=".*\S.*" autocomplete="off"></label>
+            <label class="field">{{ ui.email }} <input name="email" type="email" required autocomplete="off" placeholder="nombre@example.com"></label>
+            <label class="field">{{ ui.address }} <input name="address" required pattern=".*\S.*" autocomplete="off"></label>
+            <label class="field">{{ ui.zip }} <input name="zip" required inputmode="numeric" pattern="[0-9]{5}" maxlength="5" autocomplete="off"></label>
+            <p class="ship">{{ ui.noCard }}</p>
+            <button type="submit" class="btn" [disabled]="sending.busy()">@if (sending.busy()) { <span class="spinner"></span> } {{ ui.pay }} · {{ price(s.total) }}</button>
+            <button type="button" class="link" (click)="step.set('cart')">{{ ui.back }}</button>
+          </form>
+        }
+      }
+    }
+  </div>
+</dialog>

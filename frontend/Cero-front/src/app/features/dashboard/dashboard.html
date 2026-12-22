@@ -1,0 +1,138 @@
+@let ui = t();
+<div class="shell">
+  <aside>
+    <strong>Naranja <span>Admin</span></strong>
+    <nav>
+      @for (v of views; track v) {
+        <button type="button" [attr.aria-current]="view() === v ? 'page' : null" (click)="view.set(v)">
+          {{ ui.views[v] }}
+          @if (v === 'orders' && kpis().pending) { <b>{{ kpis().pending }}</b> }
+          @if (v === 'stock' && lowProducts().length) { <b>{{ lowProducts().length }}</b> }
+        </button>
+      }
+    </nav>
+  </aside>
+
+  <main>
+    <header>
+      <h1>{{ ui.views[view()] }}</h1>
+      @if (view() === 'summary') {
+        <div class="range" role="group">
+          <button type="button" [attr.aria-pressed]="range() === 7" (click)="range.set(7)">{{ ui.range[7] }}</button>
+          <button type="button" [attr.aria-pressed]="range() === 30" (click)="range.set(30)">{{ ui.range[30] }}</button>
+        </div>
+      }
+      <button type="button" class="theme" (click)="dark.set(!dark())" [attr.aria-label]="ui.theme" [attr.aria-pressed]="dark()">
+        <app-icon [name]="dark() ? 'sun' : 'moon'" />
+      </button>
+    </header>
+
+    @switch (view()) {
+      @case ('summary') {
+        <dl class="kpis">
+          <div><dt>{{ ui.income }}</dt><dd>{{ price(kpis().income) }}</dd></div>
+          <div><dt>{{ ui.count }}</dt><dd>{{ kpis().orders }}</dd></div>
+          <div><dt>{{ ui.average }}</dt><dd>{{ price(kpis().average) }}</dd></div>
+          <div><dt>{{ ui.pending }}</dt><dd>{{ kpis().pending }}</dd></div>
+        </dl>
+        <div class="columns">
+          <section class="panel">
+            <h2>{{ ui.sales }}</h2>
+            <ul class="chart">
+              @for (bar of chart(); track $index) {
+                <li [title]="price(bar.total)">
+                  <span class="sr-only">{{ price(bar.total) }}</span>
+                  <span class="bar"><i [style.height.%]="bar.height"></i></span>
+                  <small>{{ bar.label }}</small>
+                </li>
+              }
+            </ul>
+          </section>
+          <section class="panel">
+            <h2>{{ ui.lowTitle }}</h2>
+            <ul class="low">
+              @for (p of lowProducts(); track p.id) {
+                <li>
+                  <span>{{ p[lang.lang()] }} <small>{{ p.stock }} {{ ui.units }}</small></span>
+                  <button type="button" class="btn btn-ghost" (click)="restock(p.id)">{{ ui.restock }}</button>
+                </li>
+              } @empty {
+                <li>{{ ui.allGood }}</li>
+              }
+            </ul>
+          </section>
+        </div>
+      }
+      @case ('orders') {
+        <div class="tools">
+          <label class="field"><span class="sr-only">{{ ui.search }}</span>
+            <input type="search" [placeholder]="ui.search" [value]="query()" (input)="query.set($any($event.target).value)">
+          </label>
+          <label class="field"><span class="sr-only">{{ ui.status }}</span>
+            <select (change)="status.set($any($event.target).value)">
+              <option value="all" [selected]="status() === 'all'">{{ ui.all }}</option>
+              @for (s of statuses; track s) { <option [value]="s" [selected]="status() === s">{{ ui.statuses[s] }}</option> }
+            </select>
+          </label>
+          <button type="button" class="btn" (click)="exportCsv()" [disabled]="!filtered().length"><app-icon name="download" /> {{ ui.export }}</button>
+        </div>
+        <div class="panel table">
+          <table>
+            <thead><tr><th>{{ ui.order }}</th><th>{{ ui.customer }}</th><th>{{ ui.date }}</th><th>{{ ui.total }}</th><th>{{ ui.status }}</th></tr></thead>
+            <tbody>
+              @for (o of filtered(); track o.id) {
+                <tr>
+                  <td [attr.data-label]="ui.order">#{{ o.id }}</td>
+                  <td [attr.data-label]="ui.customer">{{ o.customer }}</td>
+                  <td [attr.data-label]="ui.date">{{ date(o.daysAgo) }}</td>
+                  <td [attr.data-label]="ui.total">{{ price(o.total) }}</td>
+                  <td [attr.data-label]="ui.status">
+                    <select [class]="o.status" [attr.aria-label]="ui.status + ' #' + o.id" (change)="setStatus(o.id, $any($event.target).value)">
+                      @for (s of statuses; track s) { <option [value]="s" [selected]="o.status === s">{{ ui.statuses[s] }}</option> }
+                    </select>
+                  </td>
+                </tr>
+              } @empty {
+                <tr><td colspan="5">{{ ui.none }}</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @case ('stock') {
+        <div class="panel table">
+          <table>
+            <thead><tr><th>{{ ui.product }}</th><th>{{ ui.price }}</th><th>{{ ui.stock }}</th><th></th></tr></thead>
+            <tbody>
+              @for (p of products(); track p.id) {
+                <tr>
+                  <td [attr.data-label]="ui.product">{{ p[lang.lang()] }}</td>
+                  <td [attr.data-label]="ui.price">{{ price(p.price) }}</td>
+                  <td [attr.data-label]="ui.stock"><span [class.warn]="p.stock <= low">{{ p.stock }} {{ ui.units }}</span></td>
+                  <td><button type="button" class="btn btn-ghost" (click)="restock(p.id)">{{ ui.restock }}</button></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @case ('customers') {
+        <div class="panel table">
+          <table>
+            <thead><tr><th>{{ ui.customer }}</th><th>{{ ui.count }}</th><th>{{ ui.spent }}</th></tr></thead>
+            <tbody>
+              @for (c of customers(); track c.name) {
+                <tr>
+                  <td [attr.data-label]="ui.customer">{{ c.name }}</td>
+                  <td [attr.data-label]="ui.count">{{ c.orders }}</td>
+                  <td [attr.data-label]="ui.spent">{{ price(c.spent) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+    <p class="note demo-foot">{{ ui.note }}</p>
+  </main>
+</div>

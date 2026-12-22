@@ -1,72 +1,14 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './features/home/home.component';
-import { LoginComponent } from './features/login/login.component';
-import { RegisterComponent } from './features/register/register.component';
-import { NotFoundComponent } from './features/not-found/not-found.component';
-import { PortfolioComponent } from './features/portfolio/portfolio.component';
-import {
-  InformativaComponent
-} from './features/informativa/informativa.component';
-import { EcommerceComponent } from './features/ecommerce/ecommerce.component';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { BlogComponent } from './features/blog/blog.component';
-import { LandingComponent } from './features/landing/landing.component';
-import { SaasComponent } from './features/saas/saas.component';
-import { ReservasComponent } from './features/reservas/reservas.component';
-import { DemoComponent } from './features/portfolio/demo/demo.component';
-
 
 export const routes: Routes = [
-  {
-    path: '',
-    component: HomeComponent
-  },
-  {
-    path: 'login',
-    component: LoginComponent
-  },
-  {
-    path: 'register',
-    component: RegisterComponent
-  },
-  {
-    path: 'portfolio',
-    component: PortfolioComponent
-  },
-  {
-    path: 'demo/:id',
-    component: DemoComponent
-  },
-  {
-    path: 'informativa',
-    component: InformativaComponent
-  },
-  {
-    path: 'ecommerce',
-    component: EcommerceComponent
-  },
-  {
-    path: 'dashboard',
-    component: DashboardComponent
-  },
-  {
-    path: 'blog',
-    component: BlogComponent
-  },
-  {
-    path: 'landing',
-    component: LandingComponent
-  },
-  {
-    path: 'reservas',
-    component: ReservasComponent
-  },
-  {
-    path: 'saas',
-    component: SaasComponent
-  },
-  {
-    path: '**',
-    component: NotFoundComponent
-  },
+  { path: '', loadComponent: () => import('./features/home/home').then(m => m.Home) },
+  { path: 'portfolio', loadComponent: () => import('./features/portfolio/portfolio').then(m => m.Portfolio) },
+  { path: 'informativa', loadComponent: () => import('./features/informativa/informativa').then(m => m.Informativa) },
+  { path: 'ecommerce', loadComponent: () => import('./features/ecommerce/ecommerce').then(m => m.Ecommerce) },
+  { path: 'dashboard', loadComponent: () => import('./features/dashboard/dashboard').then(m => m.Dashboard) },
+  { path: 'blog', loadComponent: () => import('./features/blog/blog').then(m => m.Blog) },
+  { path: 'landing', loadComponent: () => import('./features/landing/landing').then(m => m.Landing) },
+  { path: 'reservas', loadComponent: () => import('./features/reservas/reservas').then(m => m.Reservas) },
+  { path: 'saas', loadComponent: () => import('./features/saas/saas').then(m => m.Saas) },
+  { path: '**', loadComponent: () => import('./features/not-found/not-found').then(m => m.NotFound) }
 ];

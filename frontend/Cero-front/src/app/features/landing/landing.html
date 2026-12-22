@@ -1,0 +1,92 @@
+@let ui = t();
+@let full = spots() === 0;
+<header class="top">
+  <strong>Calle Abierta</strong>
+  <button type="button" class="btn" (click)="openForm()" [disabled]="full">{{ full ? ui.soldOut : ui.cta }}</button>
+</header>
+
+<main>
+  <section class="hero">
+    <img src="/img/blog/mascleta.jpg" alt="" width="1400" height="937">
+    <div class="wrap">
+      <h1>{{ ui.title1 }}<br><span>{{ ui.title2 }}</span></h1>
+      <p>{{ ui.sub }}</p>
+      <button type="button" class="btn" (click)="openForm()" [disabled]="full">{{ full ? ui.soldOut : ui.cta }} <app-icon name="arrow" /></button>
+    </div>
+  </section>
+
+  <div class="facts">
+    <p><b>{{ editionDate() }}</b><span>Valencia</span></p>
+    <p><b>{{ daysLeft }}</b><span>{{ ui.days }}</span></p>
+    <p aria-live="polite"><b>{{ spots() }}</b><span>{{ ui.left }}</span></p>
+    <p><b>{{ price() }}</b><span>{{ ui.once }}</span></p>
+  </div>
+
+  <section class="wrap">
+    <h2>{{ ui.learnTitle }}</h2>
+    <ul appReveal class="learn">
+      @for (item of ui.learn; track $index) { <li><h3>{{ item[0] }}</h3><p>{{ item[1] }}</p></li> }
+    </ul>
+  </section>
+
+  <section class="programme">
+    <div class="wrap">
+      <h2>{{ ui.programme }}</h2>
+      <div class="days" role="group">
+        @for (name of ui.dayNames; track $index) {
+          <button type="button" [attr.aria-pressed]="day() === $index" (click)="setDay($index)">{{ name }}</button>
+        }
+      </div>
+      <ol>
+        @for (session of ui.sessions[day()]; track $index) {
+          <li><time>{{ session[0] }}</time><div><h3>{{ session[1] }}</h3><p>{{ session[2] }}</p></div></li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section appReveal class="wrap teacher">
+    <img src="/img/blog/mercado-colon.jpg" alt="Mercado de Colón, Valencia" loading="lazy" width="700" height="500">
+    <div>
+      <h2>{{ ui.teacher }}</h2>
+      <p>{{ ui.bio }}</p>
+      @for (q of ui.quotes; track $index) { <blockquote>«{{ q[0] }}» <cite>{{ q[1] }}</cite></blockquote> }
+    </div>
+  </section>
+
+  <section appReveal class="price">
+    <h2>{{ ui.priceTitle }}</h2>
+    <p class="amount">{{ price() }}</p>
+    <ul>@for (item of ui.includes; track $index) { <li><app-icon name="check" /> {{ item }}</li> }</ul>
+    <button type="button" class="btn" (click)="openForm()" [disabled]="full">{{ full ? ui.soldOut : ui.cta }}</button>
+  </section>
+
+  <section appReveal class="wrap faq">
+    <h2>{{ ui.faqTitle }}</h2>
+    @for (item of ui.faq; track $index) {
+      <details (toggle)="faqToggled($event)"><summary>{{ item[0] }}</summary><p>{{ item[1] }}</p></details>
+    }
+  </section>
+</main>
+<footer class="wrap demo-foot">© {{ year }} Calle Abierta · {{ ui.fictional }}</footer>
+
+<dialog class="modal" aria-labelledby="seat-title" [appOpen]="formOpen()" (closed)="formOpen.set(false)">
+  <div class="dialog-body">
+    <button type="button" class="close" (click)="formOpen.set(false)" [attr.aria-label]="ui.close"><app-icon name="close" /></button>
+    @if (booked()) {
+      <h2 id="seat-title">{{ ui.ok }}</h2>
+      <p>{{ booked() }}, {{ ui.okText }} {{ editionDate() }}.</p>
+      <button type="button" class="btn" (click)="formOpen.set(false)">{{ ui.close }}</button>
+    } @else {
+      <h2 id="seat-title">{{ ui.formTitle }} · {{ price() }}</h2>
+      <form (submit)="book($event)">
+        <label class="field">{{ ui.name }} <input name="name" required pattern=".*\S.*" autocomplete="off"></label>
+        <label class="field">{{ ui.email }} <input name="email" type="email" required autocomplete="off" placeholder="nombre@example.com"></label>
+        <label class="field">{{ ui.level }}
+          <select name="level">@for (level of ui.levels; track $index) { <option>{{ level }}</option> }</select>
+        </label>
+        <button type="submit" class="btn" [disabled]="sending.busy()">@if (sending.busy()) { <span class="spinner"></span> } {{ ui.send }}</button>
+      </form>
+    }
+  </div>
+</dialog>

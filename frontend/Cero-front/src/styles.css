@@ -1,32 +1,90 @@
-:root {
-  --bg-page: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-surface-alt: #fafafa;
-  --border-color: #e5e7eb;
-  --text-primary: #1f2937;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-}
+@import '@fontsource/libre-franklin/latin-400.css';
+@import '@fontsource/libre-franklin/latin-500.css';
+@import '@fontsource/libre-franklin/latin-600.css';
+@import '@fontsource/libre-franklin/latin-800.css';
+@import '@fontsource/ibm-plex-sans/latin-400.css';
+@import '@fontsource/ibm-plex-sans/latin-600.css';
+@import '@fontsource/ibm-plex-mono/latin-500.css';
+@import '@fontsource/instrument-sans/latin-400.css';
+@import '@fontsource/instrument-sans/latin-500.css';
+@import '@fontsource/instrument-sans/latin-600.css';
+@import '@fontsource/instrument-serif/latin-400.css';
+@import '@fontsource/instrument-serif/latin-400-italic.css';
+@import '@fontsource/fraunces/latin-400.css';
+@import '@fontsource/fraunces/latin-600.css';
+@import '@fontsource/source-sans-3/latin-400.css';
+@import '@fontsource/source-sans-3/latin-600.css';
+@import '@fontsource/dm-serif-display/latin-400.css';
+@import '@fontsource/dm-sans/latin-400.css';
+@import '@fontsource/dm-sans/latin-600.css';
+@import '@fontsource/manrope/latin-400.css';
+@import '@fontsource/manrope/latin-600.css';
+@import '@fontsource/manrope/latin-800.css';
+@import '@fontsource/lora/latin-400.css';
+@import '@fontsource/lora/latin-600.css';
+@import '@fontsource/caveat/latin-600.css';
+@import '@fontsource/archivo/latin-400.css';
+@import '@fontsource/archivo/latin-600.css';
+@import '@fontsource/archivo-black/latin-400.css';
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource/karla/latin-400.css';
+@import '@fontsource/karla/latin-700.css';
 
-[data-theme="dark"] {
-  --bg-page: #15181c;
-  --bg-surface: #1e2228;
-  --bg-surface-alt: #1a1d22;
-  --border-color: #333a42;
-  --text-primary: #eceef0;
-  --text-secondary: #b7bec7;
-  --text-muted: #838b96;
-}
+/* Base común. Cada demo define en :host sus colores, tipografías y radios. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body { margin: 0; font-family: 'Libre Franklin', system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+html:has(dialog[open]) { overflow: hidden; }
+img { display: block; max-width: 100%; }
+h1, h2, h3 { line-height: 1.1; margin: 0 0 .5em; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent, #ff6a3d); outline-offset: 3px; }
+[id] { scroll-margin-top: 1rem; }
 
-html,
-body {
-  background-color: var(--bg-page, #fff);
-}
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-html, body {
-  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.9rem; padding: .6rem 1.35rem;
+  border: 1.5px solid var(--accent); border-radius: var(--radius, .5rem); background: var(--accent); color: var(--on-accent, #fff);
+  font-weight: 600; text-decoration: none; transition: transform .15s, filter .15s, background-color .2s; }
+button:active:not(:disabled), .btn:active:not(:disabled) { transform: scale(.96); }
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; filter: none; }
+.btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
 
-* {
-  font-family: inherit;
+.field { display: grid; gap: .3rem; font-size: .9rem; font-weight: 600; }
+.field input, .field select, .field textarea { width: 100%; min-height: 2.9rem; padding: .6rem .8rem; font-weight: 400; font-size: 1rem;
+  background: var(--field, #fff); color: var(--field-ink, #1b1b1b); border: 1.5px solid var(--line, #ccc); border-radius: var(--radius, .5rem); }
+.field textarea { resize: vertical; }
+
+dialog { border: 0; padding: 0; color: inherit; max-width: calc(100% - 1.5rem); max-height: calc(100dvh - 1.5rem); overscroll-behavior: contain; }
+dialog::backdrop { background: #000a; }
+dialog.modal { width: min(32rem, 100% - 1.5rem); border-radius: var(--radius, .75rem); background: var(--surface, #fff); }
+dialog.drawer { width: min(27rem, 100%); max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0 0 0 auto; background: var(--surface, #fff); }
+.dialog-body { padding: 1.5rem; display: grid; gap: 1rem; }
+.close { justify-self: end; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--line, #ccc);
+  border-radius: 50%; background: none; }
+
+/* Movimiento: entrada de página, ventanas, desplegables, aparición al hacer scroll y "enviando". */
+@keyframes enter { from { opacity: 0; translate: 0 .75rem; } }
+@keyframes slide-in { from { translate: 100% 0; } }
+@keyframes spin { to { rotate: 1turn; } }
+router-outlet + * { display: block; animation: enter .4s ease backwards; }
+router-outlet + app-demo-bar { display: grid; animation: none; }
+dialog[open] { animation: enter .25s ease; }
+dialog.drawer[open] { animation: slide-in .3s ease; }
+.enter, details[open] > :not(summary) { animation: enter .35s ease backwards; }
+.reveal { opacity: 0; translate: 0 1.25rem; transition: opacity .5s ease, translate .5s ease; }
+.reveal.shown { opacity: 1; translate: 0 0; }
+.spinner { width: 1.1em; height: 1.1em; flex: none; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+
+.demo-foot { padding: 2.5rem 0 6.5rem; font-size: .875rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; translate: none; }
+  .spinner { border-right-color: currentColor; }
 }

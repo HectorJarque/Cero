@@ -1,0 +1,93 @@
+@let ui = t();
+<header class="masthead wrap">
+  <p class="title">El Cajón de Recetas</p>
+  <p>{{ ui.tagline }}</p>
+</header>
+
+<main class="wrap">
+  <article class="featured">
+    <img [src]="featured.img" alt="" width="1400" height="785">
+    <div class="card">
+      <p class="hand">{{ ui.featured }}</p>
+      <h1>{{ featured[lang.lang()].title }}</h1>
+      <p>{{ featured[lang.lang()].excerpt }}</p>
+      <button type="button" class="btn" (click)="read(featured)">{{ ui.read }} <app-icon name="arrow" /></button>
+    </div>
+  </article>
+
+  <div class="tools">
+    <div class="topics" role="group">
+      @for (topic of topics; track topic) {
+        <button type="button" [attr.aria-pressed]="this.topic() === topic" (click)="this.topic.set(topic)">{{ ui.topics[topic] }}</button>
+      }
+    </div>
+    <label class="field"><span class="sr-only">{{ ui.search }}</span>
+      <input type="search" [placeholder]="ui.search" [value]="query()" (input)="search($any($event.target).value)">
+    </label>
+  </div>
+
+  <ul class="posts">
+    @for (a of results(); track a.id) {
+      @let text = a[lang.lang()];
+      <li class="enter">
+        <button type="button" (click)="read(a)">
+          <img [src]="a.img" alt="" loading="lazy">
+          <span class="meta">{{ ui.topics[a.topic] }} · {{ date(a.date) }}</span>
+          <span class="name">{{ text.title }}</span>
+          <span>{{ text.excerpt }}</span>
+          <span class="meta">{{ a.author }} · {{ a.minutes }} {{ ui.min }}</span>
+        </button>
+      </li>
+    }
+  </ul>
+  @if (!results().length) {
+    <p role="status">{{ ui.none }} <button type="button" class="link" (click)="clear()">{{ ui.clear }}</button></p>
+  }
+
+  <aside appReveal>
+    <img src="/img/blog/mercado-colon.jpg" alt="" width="120" height="120" loading="lazy">
+    <p>{{ ui.about }}</p>
+    <div>
+      <p class="hand">{{ ui.news }}</p>
+      @if (subscribed()) {
+        <p role="status">{{ ui.joined }}</p>
+      } @else {
+        <form (submit)="subscribe($event)">
+          <label class="field"><span class="sr-only">{{ ui.email }}</span>
+            <input type="email" required autocomplete="off" [placeholder]="ui.email"></label>
+          <button type="submit" class="btn">{{ ui.join }}</button>
+        </form>
+      }
+    </div>
+  </aside>
+</main>
+<footer class="wrap demo-foot">© {{ year }} El Cajón de Recetas · {{ ui.fictional }}</footer>
+
+<dialog class="reader" aria-labelledby="reader-title" [appOpen]="!!open()" (closed)="open.set(null)">
+  @if (open(); as a) {
+    @let text = a[lang.lang()];
+    <div class="dialog-body">
+      <button type="button" class="close" (click)="open.set(null)" [attr.aria-label]="ui.close"><app-icon name="close" /></button>
+      <p class="meta">{{ ui.topics[a.topic] }} · {{ a.author }} · {{ date(a.date) }}</p>
+      <h2 id="reader-title">{{ text.title }}</h2>
+      <img [src]="a.img" alt="">
+      @if (a.recipe; as recipe) {
+        <section class="recipe">
+          <h3>{{ ui.recipe }}</h3>
+          <p>{{ ui.ready }} {{ recipe.minutes }} {{ ui.minutes }}</p>
+          <div class="servings">
+            <button type="button" (click)="serve(-1)" [disabled]="servings() === 1" [attr.aria-label]="ui.less"><app-icon name="minus" /></button>
+            <span aria-live="polite">{{ ui.servings }}: <b>{{ servings() }}</b></span>
+            <button type="button" (click)="serve(1)" [disabled]="servings() === 12" [attr.aria-label]="ui.more"><app-icon name="plus" /></button>
+          </div>
+          <ul>
+            @for (ing of recipe.ingredients; track ing.es) {
+              <li><label><input type="checkbox"> <b>{{ amount(ing.amount, a) }} {{ ing.unit }}</b> {{ ing[lang.lang()] }}</label></li>
+            }
+          </ul>
+        </section>
+      }
+      @for (p of text.body; track $index) { <p>{{ p }}</p> }
+    </div>
+  }
+</dialog>

@@ -1,0 +1,55 @@
+:host { --accent: #17191c; --on-accent: #fff; --radius: 3px; --line: #d8d8d2; --red: #c8361d; --surface: #fff;
+  display: block; background: #f6f6f4; color: #17191c; font-family: 'IBM Plex Sans', sans-serif; }
+h1, h2, strong, caption, dt { font-weight: 600; letter-spacing: -.01em; }
+.top { background: #fff; border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; padding-block: .75rem; }
+.top strong { display: flex; align-items: flex-end; gap: .2rem; font-size: 1.5rem; margin-right: auto; }
+.top i { width: .45rem; height: .45rem; margin-bottom: .55rem; background: var(--red); }
+nav { display: flex; gap: 1.25rem; }
+nav a { color: inherit; padding: .5rem 0; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.intro { padding-block: 2.5rem 1.5rem; }
+h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
+.intro p { max-width: 36rem; margin: 0; color: #55585d; }
+.tracker { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; padding: .75rem; background: #fff; border: 1px solid #17191c; border-radius: var(--radius); }
+.tracker.on { border-color: var(--red); box-shadow: inset 4px 0 0 var(--red); }
+.grow { flex: 1 1 14rem; }
+.tracker .field:not(.grow) { flex: 1 1 10rem; }
+.time { font: 500 1.7rem 'IBM Plex Mono', monospace; min-width: 8.5ch; text-align: center; }
+.on .time { color: var(--red); }
+.rec { background: var(--red); border-color: var(--red); min-width: 8rem; }
+.tracker .rec { flex: 1 0 8rem; max-width: 12rem; }
+.panes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1rem; margin-top: 1rem; align-items: start; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); font-size: .9rem; }
+caption { text-align: left; padding-block: .5rem; font-size: 1.05rem; }
+th, td { text-align: left; padding: .6rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { color: #55585d; font-weight: 400; font-size: .8rem; }
+tfoot th, tfoot td { font-weight: 600; background: #eeeee9; }
+.num { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: .85rem; }
+.dot { display: inline-block; width: .55rem; height: .55rem; margin-right: .4rem; }
+.p0 { background: #17191c; } .p1 { background: var(--red); } .p2 { background: #8d8f8a; }
+.rate { display: flex; justify-content: flex-end; align-items: center; gap: .6rem; margin-top: .6rem; font-size: .9rem; }
+.rate input { width: 6rem; min-height: 2.75rem; padding: 0 .6rem; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.features, .pricing { margin-top: 4.5rem; }
+h2 { font-size: 1.5rem; border-bottom: 2px solid #17191c; padding-bottom: .5rem; }
+dl { margin: 0; }
+dl div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .25rem 2rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+dd { margin: 0; color: #55585d; }
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; align-items: start; }
+.billing { display: flex; flex-wrap: wrap; }
+.billing button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid #17191c; background: #fff; }
+.billing button[aria-pressed='true'] { background: #17191c; color: #fff; }
+.slider { display: grid; gap: .5rem; margin-block: 1.5rem; }
+.slider input { width: 100%; accent-color: var(--red); height: 2rem; }
+.note { color: #55585d; font-size: .9rem; }
+.result { background: #fff; border: 1px solid var(--line); padding: 1.5rem; }
+.result p { margin: 0 0 .5rem; }
+.amount { font: 500 clamp(2.4rem, 10vw, 3.5rem)/1.1 'IBM Plex Mono', monospace; }
+.save { color: var(--red); font-weight: 600; }
+.result .btn { width: 100%; margin-top: .75rem; }
+.faq { max-width: 44rem; margin-top: 4rem; margin-left: max(1.25rem, calc((100% - 70rem) / 2)); }
+details { border-bottom: 1px solid var(--line); }
+summary { padding-block: 1rem; font-weight: 600; cursor: pointer; }
+dialog { font-family: 'IBM Plex Sans', sans-serif; color: #17191c; }
+.dialog-body h2 { margin: 0; border: 0; }
+.signup { display: grid; gap: .8rem; }

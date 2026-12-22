@@ -1,0 +1,90 @@
+@let ui = t();
+<header class="top">
+  <div class="wrap">
+    <strong>Fundación <br>Espacio Verde</strong>
+    <nav>
+      <a href="/informativa#quienes">{{ ui.nav.about }}</a>
+      <a href="/informativa#recursos">{{ ui.nav.res }}</a>
+      <a href="/informativa#preguntas">{{ ui.nav.faq }}</a>
+      <a href="/informativa#contacto">{{ ui.nav.contact }}</a>
+    </nav>
+    <button type="button" class="size" (click)="toggleSize()" [attr.aria-pressed]="big()">
+      <span aria-hidden="true">A+</span> {{ big() ? ui.normal : ui.bigger }}
+    </button>
+  </div>
+</header>
+
+<main class="content">
+  <section class="hero">
+    <div class="wrap">
+      <h1>{{ ui.title }}</h1>
+      <p>{{ ui.lead }}</p>
+      <a class="btn" href="/informativa#recursos"><app-icon name="search" /> {{ ui.find }}</a>
+    </div>
+  </section>
+
+  <ul appReveal class="wrap stats">
+    @for (stat of ui.stats; track $index) { <li><b>{{ stat[0] }}</b> {{ stat[1] }}</li> }
+  </ul>
+
+  <section appReveal class="wrap about" id="quienes">
+    <h2>{{ ui.aboutTitle }}</h2>
+    <div>@for (p of ui.about; track $index) { <p>{{ p }}</p> }</div>
+    <img src="/img/blog/huerto-julio.jpg" alt="" loading="lazy" width="1400" height="500">
+  </section>
+
+  <section class="wrap" id="recursos">
+    <h2>{{ ui.resTitle }}</h2>
+    <div class="tools">
+      <label class="field">{{ ui.search }}
+        <input type="search" [value]="query()" (input)="query.set($any($event.target).value)">
+      </label>
+      <div class="chips" role="group">
+        @for (k of kinds; track k) {
+          <button type="button" [attr.aria-pressed]="kind() === k" (click)="kind.set(k)">{{ ui.kinds[k] }}</button>
+        }
+      </div>
+    </div>
+    <p role="status">{{ results().length }} {{ ui.count }}</p>
+    <ul class="resources">
+      @for (r of results(); track r.id) {
+        @let text = r[lang.lang()];
+        <li>
+          <div><small>{{ ui.kinds[r.kind] }}</small><h3>{{ text[0] }}</h3><p>{{ text[1] }}</p></div>
+          <button type="button" class="btn btn-ghost" (click)="download(r)" [attr.aria-label]="ui.download + ': ' + text[0]">
+            <app-icon name="download" /> {{ ui.download }}
+          </button>
+        </li>
+      } @empty {
+        <li>{{ ui.none }}</li>
+      }
+    </ul>
+  </section>
+
+  <section appReveal class="wrap faq" id="preguntas">
+    <h2>{{ ui.faqTitle }}</h2>
+    @for (item of ui.faq; track $index) {
+      <details (toggle)="faqToggled($event)"><summary>{{ item[0] }}</summary><p>{{ item[1] }}</p></details>
+    }
+  </section>
+
+  <section class="contact" id="contacto">
+    <div class="wrap">
+      <div>
+        <h2>{{ ui.contactTitle }}</h2>
+        <p>{{ ui.address }}<br>info&#64;espacioverde.example<br>{{ ui.hours }}</p>
+      </div>
+      @if (sent()) {
+        <p role="status">{{ ui.ok }}</p>
+      } @else {
+        <form (submit)="send($event)">
+          <label class="field">{{ ui.name }} <input name="name" required pattern=".*\S.*" autocomplete="off"></label>
+          <label class="field">{{ ui.email }} <input name="email" type="email" required autocomplete="off" placeholder="nombre@example.com"></label>
+          <label class="field">{{ ui.message }} <textarea name="message" rows="4" required></textarea></label>
+          <button type="submit" class="btn" [disabled]="sending.busy()">@if (sending.busy()) { <span class="spinner"></span> } {{ ui.send }}</button>
+        </form>
+      }
+    </div>
+  </section>
+</main>
+<footer class="wrap demo-foot">© {{ year }} Fundación Espacio Verde · {{ ui.fictional }}</footer>

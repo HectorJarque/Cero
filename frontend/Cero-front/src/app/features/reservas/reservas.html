@@ -1,0 +1,101 @@
+@let ui = t();
+<header class="top">
+  <strong>La Barraca de Vicent</strong>
+  <nav>
+    <a href="/reservas#reservar">{{ ui.nav.book }}</a>
+    <a href="/reservas#carta">{{ ui.nav.menu }}</a>
+    <a href="/reservas#visita">{{ ui.nav.visit }}</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <p class="since">{{ ui.since }}</p>
+      <h1>{{ ui.title }}</h1>
+      <p>{{ ui.lead }}</p>
+      <img src="/img/blog/paella.jpg" alt="Paella" width="480" height="640">
+    </div>
+
+    <div class="book" id="reservar">
+      @if (booking(); as b) {
+        <div class="ticket enter" role="status">
+          <h2>{{ ui.done }}</h2>
+          <p class="big">{{ longDate(b.date) }}<br>{{ ui.at }} {{ b.time }}</p>
+          <p>{{ b.name }} · {{ b.guests }} {{ b.guests === 1 ? ui.person : ui.people }}</p>
+          <p>{{ ui.code }}: <b>{{ b.code }}</b></p>
+          <button type="button" class="btn" (click)="cancel()">{{ ui.cancel }}</button>
+          <button type="button" class="btn btn-ghost" (click)="reset()">{{ ui.again }}</button>
+        </div>
+      } @else {
+        <h2>{{ ui.bookTitle }}</h2>
+        @if (cancelled()) { <p class="notice" role="status">{{ ui.cancelled }}</p> }
+        <div class="pair">
+          <label class="field">{{ ui.date }}
+            <input type="date" [value]="date()" [min]="min" [max]="max" (input)="setDate($any($event.target).value)">
+          </label>
+          <label class="field">{{ ui.guests }}
+            <select (change)="setGuests($any($event.target).value)">
+              @for (n of guestOptions; track n) { <option [value]="n" [selected]="n === guests()">{{ n }}</option> }
+            </select>
+          </label>
+        </div>
+
+        @if (!validDate()) {
+          <p class="notice" role="alert">{{ ui.badDate }}</p>
+        } @else if (closed()) {
+          <p class="notice" role="alert">{{ ui.closed }}</p>
+        } @else {
+          @for (turn of [{ label: ui.lunch, slots: lunch() }, { label: ui.dinner, slots: dinner() }]; track $index) {
+            <fieldset>
+              <legend>{{ turn.label }}</legend>
+              @for (slot of turn.slots; track slot.time) {
+                <button type="button" class="slot" [disabled]="!slot.available" [attr.aria-pressed]="time() === slot.time" (click)="pick(slot.time)">
+                  <b>{{ slot.time }}</b>
+                  <small>{{ !slot.available ? ui.full : slot.tables === 1 ? ui.last : slot.tables + ' ' + ui.free }}</small>
+                </button>
+              }
+            </fieldset>
+          }
+
+          @if (time()) {
+            <form (submit)="confirm($event)">
+              <div class="pair">
+                <label class="field">{{ ui.name }} <input name="name" required minlength="2" autocomplete="off" pattern=".*\S.*\S.*"></label>
+                <label class="field">{{ ui.phone }} <input name="phone" type="tel" required pattern="[0-9 +]{9,}" autocomplete="off" placeholder="600 000 000"></label>
+              </div>
+              <label class="field">{{ ui.notes }} <input name="notes" autocomplete="off"></label>
+              <button type="submit" class="btn" [disabled]="sending.busy()">@if (sending.busy()) { <span class="spinner"></span> } {{ ui.confirm }} · {{ time() }}</button>
+            </form>
+          } @else {
+            <p class="hint">{{ ui.pick }}</p>
+          }
+        }
+      }
+    </div>
+  </section>
+
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <h2>{{ ui.menuTitle }}</h2>
+      <dl>
+        @for (dish of ui.dishes; track $index) {
+          <div>
+            <dt><span>{{ dish.name }}</span><span class="dots"></span><span>{{ price(dish.price) }}</span></dt>
+            <dd>{{ dish.text }}</dd>
+          </div>
+        }
+      </dl>
+      <blockquote>{{ ui.quote }} <cite>{{ ui.quoteBy }}</cite></blockquote>
+    </div>
+  </section>
+
+  <section appReveal class="wrap visit" id="visita">
+    <h2>{{ ui.visit }}</h2>
+    <p>{{ ui.address }}</p>
+    <table>
+      @for (row of ui.hours; track $index) { <tr><th scope="row">{{ row[0] }}</th><td>{{ row[1] }}</td></tr> }
+    </table>
+  </section>
+</main>
+<footer class="demo-foot wrap">© {{ year }} La Barraca de Vicent · {{ ui.fictional }}</footer>
