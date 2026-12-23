@@ -9,7 +9,7 @@ import { RequestDialog } from './request-dialog';
 
 type Card = 'none' | 'teaser' | 'tasks' | 'complete';
 
-/** Barra flotante de Kallik: es lo único común a todas las demos. */
+/** Barra flotante: es lo único común a todas las demos. */
 @Component({
   selector: 'app-demo-bar',
   imports: [RouterLink, Icon, LangSwitch, RequestDialog],

@@ -179,7 +179,7 @@ export const DEMOS: Demo[] = [
   }
 ];
 
-export const REAL_PROJECT_URL = 'https://kallik.hjarque.com/';
-export const CONTACT_URL = 'https://kallik.hjarque.com/#contacto';
+export const REAL_PROJECT_URL = 'https://portfolio.hjarque.com/';
+export const CONTACT_URL = 'https://portfolio.hjarque.com/#contacto';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/hector-jarque-developer/';
 export const GITHUB_URL = 'https://github.com/HectorJarque';

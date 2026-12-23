@@ -1,4 +1,4 @@
-# Demos de Kallik
+# Demos de Héctor Jarque
 
 Ocho webs de negocios ficticios que se pueden probar (demos.hjarque.com). Angular, sin backend: nada se envía ni se guarda.
 

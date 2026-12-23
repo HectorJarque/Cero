@@ -64,4 +64,8 @@ h1, h2, h3 { font-weight: 800; letter-spacing: -.02em; }
 .foot .btn { border-color: var(--line); }
 @media (max-width: 560px) {
   .contact { display: none; }
+  /* Nombre arriba y "Demos" debajo, para que quepa en una pantalla estrecha. */
+  .logo { display: grid; grid-template-columns: auto auto; align-items: center; gap: .1rem .55rem; font-size: 1rem; line-height: 1.2; white-space: nowrap; }
+  .logo img { grid-row: span 2; }
+  .badge { justify-self: start; font-size: .65rem; }
 }

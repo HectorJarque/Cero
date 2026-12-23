@@ -57,16 +57,16 @@ export class App {
       const demo = this.demo();
       title.setTitle(
         demo
-          ? `${demo.brand} · ${demo[lang].kind} (demo) | Kallik`
-          : lang === 'es' ? 'Ejemplos de páginas web para tu negocio | Kallik' : 'Website examples for your business | Kallik'
+          ? `${demo.brand} · ${demo[lang].kind} (demo) | Héctor Jarque`
+          : 'Héctor Jarque | Demos'
       );
       meta.updateTag({
         name: 'description',
         content: demo
           ? demo[lang].summary
           : lang === 'es'
-            ? 'Ocho demos que puedes probar para decidir qué tipo de web necesita tu negocio. Hechas en Valencia por Kallik.'
-            : 'Eight demos you can try to decide what kind of website your business needs. Made in Valencia by Kallik.'
+            ? 'Ocho demos que puedes probar para decidir qué tipo de web necesita tu negocio.'
+            : 'Eight demos you can try to decide what kind of website your business needs.'
       });
     });
   }
